@@ -1,0 +1,25 @@
+Department,Line item,Type,Budget,Actual,Driver note
+Sales,Subscription revenue,Revenue,4200000,4032000,Two renewals moved into next month
+Sales,Services revenue,Revenue,860000,921000,Extra onboarding projects were billed
+Sales,Commissions,Expense,310000,318500,
+Sales,Travel,Expense,42000,51500,
+Operations,Contract labor,Expense,700000,784000,Contractors covered nine open roles
+Operations,Salaries,Expense,1850000,1829000,
+Operations,Overtime,Expense,120000,158000,
+Operations,Supplies,Expense,96000,92500,
+Operations,Equipment rental,Expense,54000,55200,
+IT,Cloud hosting,Expense,240000,287000,Old and new environments ran side by side
+IT,Software licenses,Expense,180000,176400,
+IT,Laptops,Expense,35000,21000,
+IT,Support desk,Expense,62000,63100,
+Facilities,Rent,Expense,210000,210000,
+Facilities,Utilities,Expense,48000,59500,
+Facilities,Repairs,Expense,30000,42800,
+Facilities,Cleaning,Expense,26000,33900,
+Facilities,Security,Expense,22000,28700,
+Marketing,Paid ads,Expense,150000,104000,
+Marketing,Events,Expense,80000,83200,
+Marketing,Agency fees,Expense,65000,61500,
+HR,Recruiting,Expense,70000,98500,Agency fees for the open operations roles
+HR,Training,Expense,40000,28000,
+HR,Benefits,Expense,420000,431000,
