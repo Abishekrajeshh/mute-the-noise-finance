@@ -3,28 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
 <meta name="description" content="Mute small budget variances, see the ones that matter, and approve every comment before it leaves the page.">
-<title>Mute the Noise — Finance</title>
+<title>Mute the Noise</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap">
 <style>
-:root{--bg:#eef1f4;--card:#fcfcfb;--ink:#16212b;--soft:#52606c;--line:#d3dae0;--quiet:#b4bec7;--up:#2a78d6;--down:#e34948;--btn:#16212b;--btnink:#fff;--warn:#fff3d6;--warnline:#d9a520;--err:#a82424;color-scheme:light}
-@media(prefers-color-scheme:dark){:root{--bg:#10161b;--card:#1a1a19;--ink:#edf1f4;--soft:#a9b4bd;--line:#36414a;--quiet:#56626c;--up:#3987e5;--down:#e66767;--btn:#edf1f4;--btnink:#10161b;--warn:#332a12;--warnline:#c4972a;--err:#ff9c9c;color-scheme:dark}}
+:root{--bg:#fbfbfa;--card:#fff;--ink:#17282c;--soft:#5f6c6f;--line:#e6e8e6;--quiet:#c3cac9;--up:#2a78d6;--down:#e34948;--btn:#1f2324;--btnink:#fff;--warn:#fff3d6;--warnline:#d9a520;--err:#a82424;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#181a1a;--card:#1f2121;--ink:#e9ecea;--soft:#a3adab;--line:#343938;--quiet:#5a6462;--up:#3987e5;--down:#e66767;--btn:#edf1f4;--btnink:#10161b;--warn:#332a12;--warnline:#c4972a;--err:#ff9c9c;color-scheme:dark}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif}
-main,header,footer{max-width:1040px;margin:auto;padding:0 20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Hanken Grotesk",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+main,header,footer{max-width:920px;margin:auto;padding:0 20px}
 header{padding-top:36px}
-h1{font-size:clamp(2rem,5vw,3rem);line-height:1.08;letter-spacing:-.025em;margin:0 0 10px;font-weight:700;text-wrap:balance}
-h2{font-size:1.3rem;margin:0 0 4px;letter-spacing:-.01em}
-h3{font-size:1.05rem;margin:0}
+h1{font-size:1.65rem;line-height:1.25;letter-spacing:-.015em;margin:0 0 6px;font-weight:500}
+h2{font-size:1.1rem;font-weight:600;margin:0 0 4px}
+h3{font-size:1rem;font-weight:600;margin:0}
 p{margin:0 0 12px;max-width:66ch}.soft{color:var(--soft)}
-.name{font-weight:600;margin-bottom:18px}
+.lead{margin:0}
 section{margin:34px 0}
-button,.file{font:inherit;font-weight:600;border:1px solid var(--soft);background:transparent;color:var(--ink);border-radius:8px;padding:8px 14px;cursor:pointer;display:inline-block}
+button,.file{font:inherit;font-weight:500;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 14px;cursor:pointer;display:inline-block}
 button.main{background:var(--btn);color:var(--btnink);border-color:var(--btn)}
 button:disabled{opacity:.45;cursor:not-allowed}
 button.link{border:0;padding:4px 0;text-decoration:underline;text-underline-offset:3px;font-weight:500}
 :focus-visible,.file:focus-within{outline:3px solid var(--up);outline-offset:2px}
-input,textarea{font:inherit;color:inherit;background:var(--card);border:1px solid var(--soft);border-radius:8px;padding:8px 10px}
+input,textarea{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
 input[type=number]{width:8.5em;font-variant-numeric:tabular-nums}input[type=range]{padding:0;accent-color:var(--ink);width:100%}
 textarea{width:100%;resize:vertical}
 [aria-invalid=true]{border-color:var(--err);outline:1px solid var(--err)}
@@ -49,7 +52,7 @@ details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;f
 #tip{position:fixed;z-index:5;pointer-events:none;background:var(--ink);color:var(--bg);border-radius:8px;padding:8px 11px;font-size:13px;max-width:270px}
 .creep{background:var(--warn);border:1px solid var(--warnline);border-radius:12px;padding:14px 16px;margin-top:14px}
 .item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-top:14px;scroll-margin-top:20px}
-.top{display:flex;justify-content:space-between;gap:16px;align-items:baseline;flex-wrap:wrap}.amt{font-size:1.25rem;font-weight:700;font-variant-numeric:tabular-nums}
+.top{display:flex;justify-content:space-between;gap:16px;align-items:baseline;flex-wrap:wrap}.amt{font-size:1.1rem;font-weight:600;font-variant-numeric:tabular-nums}
 .item textarea{margin:10px 0}.meta{font-size:14px;color:var(--soft)}
 .ok{font-weight:600}
 .tbl{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px;min-width:640px;margin-top:8px}th,td{text-align:left;padding:7px 10px 7px 0;border-bottom:1px solid var(--line)}.num{text-align:right;font-variant-numeric:tabular-nums}
@@ -61,8 +64,8 @@ footer{padding-bottom:50px;font-size:14px;color:var(--soft)}
 </head>
 <body>
 <header>
-  <p class="name">Mute the Noise — Finance</p>
-  <h1 id="headline" aria-live="polite"></h1>
+  <h1>Mute the Noise</h1>
+  <p class="lead" id="headline" aria-live="polite"></p>
   <p class="soft" id="sub"></p>
 </header>
 <main>

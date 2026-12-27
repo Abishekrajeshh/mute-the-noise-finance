@@ -1,4 +1,4 @@
-# Mute the Noise — Finance
+# Mute the Noise
 
 Paste your budget variances. The small ones go quiet, and the ones that matter come up with a draft comment. A person approves every comment before anything can be exported.
 
@@ -43,7 +43,7 @@ To use your own rows, upload a CSV or paste from a spreadsheet with these column
 | Actual | A number |
 | Driver note | Optional. The reason for the variance |
 
-`sample-variances.csv` shows the format. Your rows stay in the browser tab. The page can't make network requests, and nothing is saved when you close it.
+`sample-variances.csv` shows the format. Your rows stay in the browser tab. The page only loads its font from Google Fonts. It doesn't send your rows anywhere, and nothing is saved when you close it.
 
 ## Limits
 
